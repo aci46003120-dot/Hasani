@@ -1,4 +1,5 @@
 import { pool } from '../config/database.js';
+import type { RowDataPacket } from 'mysql2/promise';
 
 export interface DbTrainingEntry {
   id: string;
@@ -22,16 +23,16 @@ export async function listTrainingEntries(filter?: { status?: 'pending' | 'appro
 
   query += ' ORDER BY created_at DESC';
 
-  const [rows] = await pool.query<DbTrainingEntry[]>(query, params);
-  return rows;
+  const [rows] = await pool.query<RowDataPacket[]>(query, params);
+  return rows as DbTrainingEntry[];
 }
 
 export async function listTrainingEntriesForUser(userId: string) {
-  const [rows] = await pool.query<DbTrainingEntry[]>(
+  const [rows] = await pool.query<RowDataPacket[]>(
     'SELECT * FROM training_entries WHERE created_by = ? ORDER BY created_at DESC',
     [userId],
   );
-  return rows;
+  return rows as DbTrainingEntry[];
 }
 
 export async function createTrainingEntry(entry: {

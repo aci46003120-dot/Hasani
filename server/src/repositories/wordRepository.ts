@@ -1,4 +1,5 @@
 import { pool } from '../config/database.js';
+import type { RowDataPacket } from 'mysql2/promise';
 
 export interface DbWord {
   id: string;
@@ -10,12 +11,12 @@ export interface DbWord {
 }
 
 export async function listWords() {
-  const [rows] = await pool.query<DbWord[]>(
+  const [rows] = await pool.query<RowDataPacket[]>(
     `SELECT id, hassaniya, arabic, part_of_speech, notes, date_added
      FROM words
      ORDER BY hassaniya COLLATE utf8mb4_unicode_ci`,
   );
-  return rows;
+  return rows as DbWord[];
 }
 
 export async function createWord(word: {

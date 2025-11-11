@@ -1,4 +1,5 @@
 import jwt from 'jsonwebtoken';
+import type { Secret, SignOptions } from 'jsonwebtoken';
 import { env } from '../config/env.js';
 
 export interface JwtPayload {
@@ -7,14 +8,16 @@ export interface JwtPayload {
 }
 
 export function signAccessToken(payload: JwtPayload) {
-  return jwt.sign(payload, env.jwt.secret, { expiresIn: env.jwt.expiresIn });
+  const options: SignOptions = { expiresIn: env.jwt.expiresIn };
+  return jwt.sign(payload, env.jwt.secret as Secret, options);
 }
 
 export function signRefreshToken(payload: JwtPayload) {
-  return jwt.sign(payload, env.jwt.secret, { expiresIn: env.jwt.refreshExpiresIn });
+  const options: SignOptions = { expiresIn: env.jwt.refreshExpiresIn };
+  return jwt.sign(payload, env.jwt.secret as Secret, options);
 }
 
 export function verifyToken(token: string) {
-  return jwt.verify(token, env.jwt.secret) as JwtPayload & jwt.JwtPayload;
+  return jwt.verify(token, env.jwt.secret as Secret) as JwtPayload & jwt.JwtPayload;
 }
 

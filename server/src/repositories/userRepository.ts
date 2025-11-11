@@ -1,4 +1,5 @@
 import { pool } from '../config/database.js';
+import type { RowDataPacket } from 'mysql2/promise';
 
 export interface DbUser {
   id: string;
@@ -11,20 +12,20 @@ export interface DbUser {
 }
 
 export async function findUserByEmail(email: string) {
-  const [rows] = await pool.query<DbUser[]>('SELECT * FROM users WHERE email = ?', [email]);
-  return rows[0] ?? null;
+  const [rows] = await pool.query<RowDataPacket[]>('SELECT * FROM users WHERE email = ?', [email]);
+  return (rows as DbUser[])[0] ?? null;
 }
 
 export async function findUserById(id: string) {
-  const [rows] = await pool.query<DbUser[]>('SELECT * FROM users WHERE id = ?', [id]);
-  return rows[0] ?? null;
+  const [rows] = await pool.query<RowDataPacket[]>('SELECT * FROM users WHERE id = ?', [id]);
+  return (rows as DbUser[])[0] ?? null;
 }
 
 export async function listUsers() {
-  const [rows] = await pool.query<Array<Omit<DbUser, 'password_hash'>>>(
+  const [rows] = await pool.query<RowDataPacket[]>(
     'SELECT id, name, email, role, created_at, updated_at FROM users ORDER BY created_at DESC',
   );
-  return rows;
+  return rows as Array<Omit<DbUser, 'password_hash'>>;
 }
 
 export async function createUser(data: { id: string; name: string; email: string; passwordHash: string; role: 'admin' | 'user' }) {

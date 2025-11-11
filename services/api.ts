@@ -1,6 +1,6 @@
 import { PartOfSpeech, WordEntry } from '../types';
 
-const API_BASE = '/api';
+const API_BASE = 'http://localhost:4000/api';
 
 interface ApiWord {
   id: string;

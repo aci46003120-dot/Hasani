@@ -9,10 +9,7 @@ const createWordSchema = z.object({
   notes: z.string().optional().nullable(),
 });
 
-const updateWordSchema = createWordSchema.partial({
-  hassaniya: false,
-  arabic: false,
-});
+const updateWordSchema = createWordSchema;
 
 export async function handleListWords(_req: Request, res: Response) {
   const rows = await getWords();

@@ -1,4 +1,5 @@
 import { pool } from '../config/database.js';
+import type { RowDataPacket } from 'mysql2/promise';
 
 export async function storeRefreshToken(data: { id: string; userId: string; token: string; expiresAt: Date }) {
   await pool.query(
@@ -16,10 +17,10 @@ export async function deleteRefreshTokensForUser(userId: string) {
 }
 
 export async function findRefreshToken(token: string) {
-  const [rows] = await pool.query<{ id: string; user_id: string; token: string; expires_at: Date }[]>(
+  const [rows] = await pool.query<RowDataPacket[]>(
     `SELECT * FROM refresh_tokens WHERE token = ?`,
     [token],
   );
-  return rows[0] ?? null;
+  return (rows as { id: string; user_id: string; token: string; expires_at: Date }[])[0] ?? null;
 }
 
