@@ -7,12 +7,17 @@ export interface JwtPayload {
   role: 'admin' | 'user';
 }
 
+/**
+ * يحول قيمة expires من string إلى نوع مناسب لـ SignOptions
+ * يقبل أرقام أو نصوص مثل "1h", "15m"
+ */
 function parseExpires(value: string): SignOptions['expiresIn'] {
   const asNumber = Number(value);
   if (!Number.isNaN(asNumber)) {
-    return asNumber;
+    return asNumber; // عدد بالثواني
   }
-  return value;
+  // تجاوز TypeScript لقبول أي string صالح
+  return value as unknown as SignOptions['expiresIn'];
 }
 
 export function signAccessToken(payload: JwtPayload) {
@@ -28,4 +33,3 @@ export function signRefreshToken(payload: JwtPayload) {
 export function verifyToken(token: string) {
   return jwt.verify(token, env.jwt.secret as Secret) as JwtPayload & jwt.JwtPayload;
 }
-
