@@ -7,13 +7,21 @@ export interface JwtPayload {
   role: 'admin' | 'user';
 }
 
+function parseExpires(value: string): SignOptions['expiresIn'] {
+  const asNumber = Number(value);
+  if (!Number.isNaN(asNumber)) {
+    return asNumber;
+  }
+  return value;
+}
+
 export function signAccessToken(payload: JwtPayload) {
-  const options: SignOptions = { expiresIn: `${env.jwt.expiresIn}` };
+  const options: SignOptions = { expiresIn: parseExpires(env.jwt.expiresIn) };
   return jwt.sign(payload, env.jwt.secret as Secret, options);
 }
 
 export function signRefreshToken(payload: JwtPayload) {
-  const options: SignOptions = { expiresIn: `${env.jwt.refreshExpiresIn}` };
+  const options: SignOptions = { expiresIn: parseExpires(env.jwt.refreshExpiresIn) };
   return jwt.sign(payload, env.jwt.secret as Secret, options);
 }
 
