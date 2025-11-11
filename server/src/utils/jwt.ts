@@ -8,12 +8,12 @@ export interface JwtPayload {
 }
 
 export function signAccessToken(payload: JwtPayload) {
-  const options: SignOptions = { expiresIn: env.jwt.expiresIn };
+  const options: SignOptions = { expiresIn: `${env.jwt.expiresIn}` };
   return jwt.sign(payload, env.jwt.secret as Secret, options);
 }
 
 export function signRefreshToken(payload: JwtPayload) {
-  const options: SignOptions = { expiresIn: env.jwt.refreshExpiresIn };
+  const options: SignOptions = { expiresIn: `${env.jwt.refreshExpiresIn}` };
   return jwt.sign(payload, env.jwt.secret as Secret, options);
 }
 
